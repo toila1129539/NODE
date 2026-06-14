@@ -1,0 +1,1056 @@
+mechanism : kỹ thuật , cơ chế
+contrast : sự tương phản (popular in designer)
+constants: hằng PI, vận tốc âm thanh
+math: hằng toán học trong lập trình thư căng, mũ
+conditions điều kiện
+Reference Documentation: tài liệu tham khảo
+https://www.geeksforgeeks.org/bool-in-c/
+cấp phát động trong c là dùng malloc và canlloc còn trong c++ dùng toán tử new:
+https://khuenguyencreator.com/cap-phat-dong-voi-malloc-calloc-va-realloc/#Su_dung_ham_free
+vùng lưu trữ HEAP:
+https://cpp.daynhauhoc.com/8/10-phan-loai-cac-vung-nho-stack-va-heap/
+==========================================================================================================================
+
+				========================programming technique==================================
+
+==========================================================================================================================
+-------1. biến, hàm, hằng, cu pháp cơ bản()
+variables: biến giống như x trong toán học 
+data types [variable_name] = [value]
+void: a void function does not return a value
+data type of void ing function(void) – does not accept parameters
+In C, if you don’t specify the parameters of a function, it can accept any number of parameters of any type. If you come from another programming language, this could be confusing at first. The way to define a function, that does not accept parameters in C is to use the keyword void as the only element in the parameters list.  
+int sumFirst10Numbers(void)
+{
+    int sum = 0;
+    int i;
+    for(i = 1; i <= 10; ++i)
+        sum += i;
+    return sum;
+}
+bool: full name is boolean
+
+char: The character must be surrounded by single quotes, like 'A' or 'c', and we use the %c format specifier to print it:
+unsigned char : unsigned char is a character data type where the variable uses all 8 bits of memory and there is no sign bit (present in signed char). So that means the range of unsigned char data type is between 0 and 255.
+signed char
+int
+unsigned int
+signed int
+short int
+unsigned short int
+signed short int
+long int
+signed long int
+unsigned long int
+usigned long int
+float
+double is big float it is data type weightest float
+long double
+wchar_t wide charater
+
+
+data types:
+C has several types of variables, but there are a few basic types:
+
+	1./  Integers - whole numbers which can be either positive or negative. Defined using:" char, int, short, long or long long".
+	2./ Unsigned integers - whole numbers which can only be positive. Defined using unsigned char, unsigned " int, unsigned short, unsigned long or unsigned long long".
+	3./ Floating point numbers - real numbers (numbers with fractions). Defined using "float" and "double".
+	4./ Structures - will be explained later, in the Structures section.
+=========================operators: toán tử
+1/.Thứ tự ưu tiên của toán tử số học: (), *, /, %, +, -, ++, --
+2/.Thứ tự ưu tiên của toán tử quan hệ: >, >=, <, <=, ==, !=
+	+Less than: a < b
+	+Less than or equal to: a <= b
+	+Greater than: a > b
+	+Greater than or equal to: a >= b
+	+Equal to a == b
+	+Not Equal to: a != b
+3/.Các toán tử luận lý gồm:
+	! : NOT phép phủ định, được sử dụng để đảo trạng thái logic của toán hạng.
+Nếu toán hạng đang có giá trị là 1 (true) thì khi phủ định toán hạng sẽ có giá trị là 0
+(false)
+	&& : AND phép và, nếu cả hai toán hạng đều có giá trị 1 (true) thì kết quả có giá
+trị 1 (true), ngược lại, nếu một trong hai hoặc cả hai toán hạng có giá trị 0 (false) thì
+trả về giá trị 0 (false)
+
+	|| : OR phép hoặc, nếu một trong hai toán hạng có giá trị 1 (true) thì kết quả có
+giá trị 1 (true)
+(*)Thứ tự ưu tiên của toán tử luận lý: !, &&, ||
+Thứ tự ưu tiên của giữa các toán tử: !, toán tử số học, toán tử quan hệ, &&, ||
+4/.Các toán tử bit bao gồm:
+	& : AND (và)
+	| : OR (hoặc)
+	^ : XOR (hoặc loại trừ)
+	>> : dịch phải
+	<< : dịch trái
+	~ : đảo
+
+
+
+
+----2. if, if...else..., switch...case:...
+
+if (condition) {
+  // block of code to be executed if the condition is true
+}
+
+switch(expression) {
+  case x:
+    // code block
+    break;
+  case y:
+    // code block
+    break;
+  default:
+    // code block
+}
+
+-----3. for, while, do...while, break/continue.
+(*)
+for (statement 1; statement 2; statement 3) {
+  // code block to be executed
+}
+description:
+	Statement 1 is executed (one time) before the execution of the code block.
+	Statement 2 defines the condition for executing the code block.
+	Statement 3 is executed (every time) after the code block has been executed.
+
+(**)
+do
+{
+	statements;
+} while (expression);
+desctription:
+
+while và for dùng giống nhau chỉ khác là các vị trí thành tố thôi.
+vòng lập lòng nhau là ướng với 1 cha sẽ chay hết tất cả các trường hợp của con
+vòng lập goto là gì? là gym 1 nhãn nhangGoto: xong dưới gọi goto() là nó nhảy lên nhãn với sự khó kiểm soát nên ít người dùng
+goto có thể thay thế cho while,  for và do while luôn
+
+-----4.funtion
+hàm là chia nhỏ chương trình ra để dễ quảng lý.
+demo:
+// Create a function
+void myFunction() {
+  cout << "I just got executed!";
+}
+
+int main() {
+  myFunction(); // call the function
+  return 0;
+}
+
+// Outputs "I just got executed!"
+
+
+-----5.struct(Structures )
+kiểu dữ liệu tự tạo. VD: hocSinh có thuộc tính tên , tuổi, điểm thuộc kiểu dữ liệu sinh viên
+// Declare a structure named "car"
+struct car {
+  string brand;
+  string model;
+  int year;
+};
+
+int main() {
+  // Create a car structure and store it in myCar1;
+  car myCar1;
+  myCar1.brand = "BMW";
+  myCar1.model = "X5";
+  myCar1.year = 1999;
+
+  // Create another car structure and store it in myCar2;
+  car myCar2;
+  myCar2.brand = "Ford";
+  myCar2.model = "Mustang";
+  myCar2.year = 1969;
+ 
+  // Print the structure members
+  cout << myCar1.brand << " " << myCar1.model << " " << myCar1.year << "\n";
+  cout << myCar2.brand << " " << myCar2.model << " " << myCar2.year << "\n";
+ 
+  return 0;
+}
+https://nguyenvanhieu.vn/struct-trong-c/
+https://nguyenvanhieu.vn/chuong-trinh-quan-ly-sinh-vien-su-dung-struct/
+https://github.com/raghad-murad/Student-Management-System-Using-Binary-Trees/blob/main/main.c
+
+-----6. Array
+Các thao tác trên mảng một chiều bao gồm:
+
+Khởi tạo mảng: Tạo mảng với kích thước và kiểu dữ liệu xác định.
+
+Gán giá trị: Gán giá trị cho các phần tử trong mảng.
+
+Truy cập phần tử: Sử dụng chỉ số để truy cập và lấy giá trị của phần tử.
+
+Duyệt mảng: Sử dụng vòng lặp để lặp qua tất cả các phần tử trong mảng (ví dụ: for, while).
+
+Tìm kiếm: Tìm kiếm một giá trị trong mảng (có thể sử dụng tìm kiếm tuần tự hoặc tìm kiếm nhị phân).
+
+Sắp xếp: Sắp xếp các phần tử trong mảng theo thứ tự tăng dần hoặc giảm dần (sử dụng các thuật toán như Bubble Sort, Quick Sort, v.v.).
+
+Xóa phần tử: Xóa một phần tử khỏi mảng (thường cần dịch chuyển các phần tử còn lại).
+
+Chèn phần tử: Chèn một phần tử mới vào một vị trí xác định trong mảng.
+
+Đếm phần tử: Đếm số lượng phần tử trong mảng.
+
+Sao chép mảng: Tạo một bản sao của mảng.
+
+Những thao tác này có thể khác nhau tùy theo ngôn ngữ lập trình mà bạn đang sử dụng. Nếu bạn cần chi tiết về thao tác nào, hãy cho mình biết!
+-----7. String
+https://cpp.daynhauhoc.com/6/1-cac-thao-tac-co-ban-voi-mang-ki-tu/
+-----8. file
+-----9.con trỏ(mảng, struct)
+	là kiểu dữ liệu địa chỉ
+10. một số bài toán nổi tiếng
+	kỹ thuật đặt lình canh
+Trong lập trình, kỹ thuật đặt lính canh khá cơ bản, chủ yếu áp dụng trong các bài tìm kiếm giá trị lớn nhất hoặc nhỏ nhất, nó đảm bảo được tính chính xác trong thuật toán tổng quát.
+> Ý tưởng: xét bài toán tìm kiếm giá trị lớn nhất trong một mảng số, đặt biến kết quả bằng giá trị đầu tiên trong mảng (biến này gọi là biến lính canh), xét lần lượt phần tử thứ 2 đến n, nếu có một phần tử nào lớn hơn “lính canh” ban đầu thì thực hiện đổi “lính canh”.
+nt a[n]; //dãy số
+int mmax = a[0]; //biến lính canh
+for (int i = 1; i < n; i++) //vòng lặp xét từ phần tử tiếp theo
+    if (a[i] > mmax)
+       mmax = a[i]; //kiểm tra và thay thế lính canh nếu có phần tử lớn hơn
+return mmax; //trả về phần tử lớn nhất trong mảng
+
+----------------------------------------------------------------
+> Tại sao nên dùng lính canh?
+Lính canh đảm bảo được tính chính xác vì nó chỉ so sánh các phần tử trong mảng với nhau. Nếu như chúng ta đặt biến nhỏ nhất hoặc lớn nhất trong mảng là một con số mặc định, kết quả cuối cùng có thể sẽ sai đó! VD: để tìm max trong mảng, ta đặt biến kết quả mmax = 0, nhưng vô tình mảng chỉ chứa những số nguyên < 0, rõ ràng kết quả cuối cùng mmax = 0 do không có số nào trong mảng > 0 => Sai rồi nè thấy hông 
+==========================ĐẶT CỜ HIỆU
+Cờ hiệu (hay Flag trong tiếng Anh) để chỉ một biến dùng để đánh dấu kết quả, đa số để lưu lại kết quả cuối cùng trong khi chạy vòng lặp.
+> Ý tưởng: ta thường dùng biến bool (true, false) để đặt cờ hiệu, ban đầu ta đặt cho lá cờ này một giá trị mặc định, trong suốt vòng lặp, ta sẽ cập nhật lá cờ này.
+Nói có vẻ khó hiểu, nhưng thật ra lại rất dễ hình dung, lấy ví dụ về bài toán kiểm tra tính nguyên tố của một số N, làm sao để biết được kết quả cuối cùng – khi mà vòng lặp đã hoàn thành? Cùng xem đoạn code mẫu đơn giản dưới đây nha!
+int N; //biến cần kiểm tra tính nguyên tố
+bool flag = true; //khai báo cờ hiệu kèm giá trị mặc định
+for (int i = 2; i < sqrt(N); i++) //vòng lặp từ 2 đến căn bậc 2 của N
+{
+    if (N % i == 0) //chia lấy phần dư (mod)
+        flag = false; //nếu N chia hết cho i thì đặt cờ hiệu = false
+}
+if (flag == true) printf(“N la so nguyen to!”); //nếu cờ hiệu vẫn là true thì N là số nguyên tố
+
+> Giải thích: gọi flag là cờ để chỉ tính nguyên tố của số N, ban đầu mặc định biến này là true, trong lúc chạy vòng lặp, nếu có bất kì số nào mà N chia hết thì đặt flag = false. Sau khi kết thúc vòng lặp, ta thấy rằng nếu có một số nào đó làm cho cờ hiệu flag chuyển sang false tức đã có một số mà N chia hết => N không là số nguyên tố, ngược lại nếu N không chia hết cho bất kì số nào thì biến flag vẫn giữ nguyên giá trị ban đầu là true => N là số nguyên tố.
+
+
+========================ĐỆ QUY
+https://blog.28tech.com.vn/cpp-ham-de-quy
+tháp hà nội
+Kỹ thuật chia để trị:
+đề:
+Qui tắc trò chơi toán học Tháp Hà Nội (Tower of Hanoi)
+Nhiệm vụ của trò chơi là di chuyển các đĩa có kích cỡ khác nhau sang cột khác sao cho vẫn đảm bảo thứ tự ban đầu của các đĩa: đĩa nhỏ nằm trên đĩa lớn. Dưới đây là một số qui tắc cho trò chơi toán học Tháp Hà Nội (Tower of Hanoi):
+
+Mỗi lần chỉ có thể di chuyển một đĩa từ cột này sang cột khác.
+Chỉ được di chuyển đĩa nằm trên cùng (không được di chuyển các đĩa nằm giữa).
+Đĩa có kích thước lớn hơn không thể được đặt trên đĩa có kích thước nhỏ hơn.
+số bước: 2^n - 1
+code:
+#include <iostream>
+using namespace std;
+ 
+void move(int n,char A,char B,char C)
+ {
+      if(n==1){
+        cout<<A<<" ==> "<<C<<"\n";// nếu n = 1 thì dịch chuyển từ A -> C
+      }
+      else {        
+        //// Nếu n > 1 thì thực hiện lần lượt các bước
+        move(n - 1, A, C, B); // 1. Dịch chuyển n-1 đĩa từ A -> B
+        cout<<A<<" ==> "<<C<<"\n"; //2. Dịch chuyển đĩa thứ n từ A -> C
+        move(n - 1, B, A, C); // 3. Dịch chuyển n-1 đĩa từ B -> C
+      }
+ }
+ 
+int main() {
+  int n;
+  cout<<endl<<"Nhập vào số đĩa N mà bạn muốn tìm cách giải: ";
+  cin>>n;
+  cout<<"Thứ tự dịch chuyển các vị trí A B C là: \n";
+  move(n, 'A', 'B', 'C');
+   
+}
+---------------------------------------------------------------
+#include<iostream>
+using namespace std;
+void Tower(int n , char a, char b, char c ){
+	if(n==1){
+		cout<<"\t"<<a<<"-------"<<c<<endl;
+		return;
+	}
+	Tower(n-1,a,c,b);
+	Tower(1,a,b,c);
+	Tower(n-1,b,a,c);
+	}
+int main(){
+	char a='A', b='B', c='C';
+	int n;
+	cout<<"Nhap n: ";
+	cin>>n;
+	Tower(n,a,b,c);
+}
+---------------------------------------------------------------
+Nhap n: 3
+        A-------C
+        A-------B
+        C-------B
+        A-------C
+        B-------A
+        B-------C
+        A-------C
+
+
+---------------------------------------------------------------
+Đề: dãy fibo truy hồi
+#include <iostream>
+  
+using namespace std;
+ 
+/**
+ * Tinh so Fibonacci thu n
+ * 
+ * @param n: chi so cua so Fibonacci tinh tu 0 
+ *           vd: F0 = 0, F1 = 1, F2 = 1, F3 = 2
+ * @return So Fibonacci thu n
+ */
+int fibonacci(int n) {
+    if (n < 0) {
+        return -1;
+    } else if (n == 0 || n == 1) {
+        return n;
+    } else {
+        return fibonacci(n - 1) + fibonacci(n - 2);
+    }
+}
+ 
+/**
+ * Ham main
+ */
+int main() {
+ int i;
+    cout << "10 so dau tien cua day so Fibonacci: \n";
+        for (i = 0; i < 10; i++) {
+        cout << fibonacci(i) << " ";
+    }
+}
+
+===================================mã đi tuần:
+đề: cho mã ở 1 vị trí bất kỳ [khó]và duy chuyển hết tất cả các ô trong phạm vi mảng 2 chiều
+ĐK: mổi ổ chỉ đi 1 lần và đi tất cả các ô và đi đúng luật
+Định lý Schwenk
+Cho bàn cờ m × n bất kỳ với m nhỏ hơn hoặc bằng n, không có hành trình đóng nào của quân mã nếu một trong ba điều kiện dưới đây xảy ra:
+m và n đều là lẻ
+m = 1, 2, hoặc 4; n khác 1
+m = 3 và n = 4, 6, hoặc 8
+kết quả:
+Nếu một quân mã đi hết 64 vị trí và tại vị trí cuối cùng có thể di chuyển đến vị trí bắt đầu thông qua một nước cờ thì đó gọi là một hành trình đóng
+
+Có những hành trình, trong đó quân mã sau khi đi hết tất cả 64 ô của bàn cờ và từ ô cuối của hành trình không thể đi về ô xuất phát chỉ bằng một nước đi. Những hành trình như vậy được gọi là hành trình mở
+#include<iostream>
+#include<stdio.h>
+#define MAX 8
+using namespace std;
+
+int A[MAX][MAX] = { 0 };//Khởi tạo mảng giá trị 0
+int X[8] = { -2,-2,-1,-1, 1, 1, 2, 2};
+int Y[8] = { -1, 1,-2, 2,-2, 2,-1, 1};
+int dem = 0;//Số bước đi
+int n;
+
+void xuat() {
+	for (int i = 0; i < n; i++) {
+		for (int j = 0; j < n; j++)
+			printf("%2d ", A[i][j]);
+		cout << endl;
+	}
+	cout << endl;
+}
+
+void diChuyen(int x, int y) {
+	++dem;//Tăng giá trị bước đi
+	A[x][y] = dem;//Đánh dấu đã đi
+	for (int i = 0; i < 8; i++)	{
+		//Kiểm tra xem mã đã đi hết bàn cờ chưa
+		if (dem == n * n) {
+			cout << "Cac buoc di la: n";
+			xuat();
+			exit(0);//kết thúc chương trình
+		}
+		//Nếu chưa đi hết bàn cờ thì tạo bước đi mới
+		int u = x + X[i];//tạo một vị trí x mới
+		int v = y + Y[i];//tạo một vịi trí y mới
+		//Nếu hợp lẹ thì tiến hành di chuyển
+		if (u >= 0 && u < n&&v >= 0 && v < n&& A[u][v] == 0)
+			diChuyen(u, v);
+	}
+	//Nếu không tìm được bước đi thì ta phải trả lại các giá trị ban đầu
+	--dem;
+	A[x][y] = 0;
+}
+int main() {
+	cout << "Nhap n: ";
+	cin >> n;
+	int a, b;
+	cout << "Nhap vi tri ban dau.nx: ";
+	cin>>a;
+	cout << "y: ";
+	cin >> b;
+	diChuyen(a, b);
+	//Nếu không tìm được bước đi thì sẽ thông báo
+	cout << "Khong tim thay duong di.";
+}
+
+
+---------------------------------------------------------------============================8 con hậu
+
+
+
+Dưới đây là mã C++ giải bài toán **8 quân hậu** (8 queens problem) với giải thích chi tiết bằng tiếng Việt.
+
+### **Giới thiệu**
+Bài toán 8 quân hậu yêu cầu đặt 8 quân hậu lên một bàn cờ 8x8 sao cho không có quân hậu nào ăn quân hậu nào khác. Quân hậu có thể di chuyển theo hàng, cột và đường chéo. Mục tiêu là tìm tất cả các cách đặt quân hậu sao cho không có quân hậu nào bị tấn công.
+
+### **Mã C++**
+
+```cpp
+#include <iostream>
+#include <vector>
+using namespace std;
+
+// Kích thước bàn cờ (8x8)
+#define N 8
+
+// Hàm in ra một bàn cờ với các quân hậu đã được đặt
+void inBanco(vector<int>& q) {
+    for (int i = 0; i < N; i++) {
+        for (int j = 0; j < N; j++) {
+            if (q[i] == j) // Nếu quân hậu nằm ở cột j, hàng i
+                cout << "Q "; // In ra quân hậu
+            else
+                cout << ". "; // In ra dấu chấm (ô trống)
+        }
+        cout << endl;
+    }
+    cout << endl;
+}
+
+// Hàm kiểm tra xem có thể đặt quân hậu tại vị trí (row, col) hay không
+bool kiemTra(vector<int>& q, int row, int col) {
+    // Kiểm tra xem có quân hậu nào đã được đặt ở cột này chưa
+    for (int i = 0; i < row; i++) {
+        // Kiểm tra cột
+        if (q[i] == col) return false;
+        // Kiểm tra đường chéo
+        if (abs(q[i] - col) == abs(i - row)) return false;
+    }
+    return true;
+}
+
+// Hàm đệ quy để tìm các cách đặt quân hậu
+void duyet(vector<int>& q, int row) {
+    // Nếu đã đặt được tất cả các quân hậu
+    if (row == N) {
+        inBanco(q); // In ra bàn cờ
+        return;
+    }
+
+    // Thử tất cả các cột trong hàng row
+    for (int col = 0; col < N; col++) {
+        // Nếu có thể đặt quân hậu ở vị trí (row, col)
+        if (kiemTra(q, row, col)) {
+            q[row] = col; // Đặt quân hậu ở cột col, hàng row
+            duyet(q, row + 1); // Đệ quy tiếp tục với hàng tiếp theo
+            // Sau khi thử xong, quân hậu tại vị trí này sẽ bị xóa (quay lại thử các khả năng khác)
+        }
+    }
+}
+
+int main() {
+    // Mảng để lưu vị trí của quân hậu
+    // q[i] = cột của quân hậu ở hàng i
+    vector<int> q(N, -1);
+
+    // Bắt đầu từ hàng 0
+    duyet(q, 0);
+
+    return 0;
+}
+```
+
+### **Giải thích chi tiết từng phần trong code**
+
+1. **Khai báo thư viện**
+   ```cpp
+   #include <iostream>
+   #include <vector>
+   using namespace std;
+   ```
+   - **`#include <iostream>`**: Thư viện này cho phép sử dụng các lệnh nhập (input) và xuất (output) như `cin`, `cout`.
+   - **`#include <vector>`**: Thư viện này sử dụng để làm việc với mảng động (vector) trong C++.
+
+2. **Định nghĩa kích thước bàn cờ**
+   ```cpp
+   #define N 8
+   ```
+   - **`N = 8`**: Định nghĩa bàn cờ có kích thước 8x8.
+
+3. **Hàm in bàn cờ**
+   ```cpp
+   void inBanco(vector<int>& q) {
+       for (int i = 0; i < N; i++) {
+           for (int j = 0; j < N; j++) {
+               if (q[i] == j) // Nếu quân hậu nằm ở cột j, hàng i
+                   cout << "Q "; // In ra quân hậu
+               else
+                   cout << ". "; // In ra dấu chấm (ô trống)
+           }
+           cout << endl;
+       }
+       cout << endl;
+   }
+   ```
+   - **`vector<int>& q`**: Mảng `q` chứa vị trí của quân hậu. `q[i]` cho biết quân hậu ở hàng `i` đang ở cột nào.
+   - **`cout << "Q "`**: In ra ký tự "Q" nếu có quân hậu tại vị trí đó.
+   - **`cout << ". "`**: In ra dấu chấm nếu ô trống.
+
+4. **Hàm kiểm tra khả năng đặt quân hậu**
+   ```cpp
+   bool kiemTra(vector<int>& q, int row, int col) {
+       // Kiểm tra xem có quân hậu nào đã được đặt ở cột này chưa
+       for (int i = 0; i < row; i++) {
+           // Kiểm tra cột
+           if (q[i] == col) return false;
+           // Kiểm tra đường chéo
+           if (abs(q[i] - col) == abs(i - row)) return false;
+       }
+       return true;
+   }
+   ```
+   - **Kiểm tra cột**: Nếu `q[i] == col`, có nghĩa là đã có quân hậu ở cột này, không thể đặt quân hậu tại vị trí `(row, col)`.
+   - **Kiểm tra đường chéo**: Nếu `abs(q[i] - col) == abs(i - row)`, có nghĩa là quân hậu tại `(i, q[i])` và quân hậu tại `(row, col)` nằm trên cùng một đường chéo, không thể đặt quân hậu tại đó.
+
+5. **Hàm đệ quy duyệt tất cả các vị trí**
+   ```cpp
+   void duyet(vector<int>& q, int row) {
+       // Nếu đã đặt được tất cả các quân hậu
+       if (row == N) {
+           inBanco(q); // In ra bàn cờ
+           return;
+       }
+
+       // Thử tất cả các cột trong hàng row
+       for (int col = 0; col < N; col++) {
+           // Nếu có thể đặt quân hậu ở vị trí (row, col)
+           if (kiemTra(q, row, col)) {
+               q[row] = col; // Đặt quân hậu ở cột col, hàng row
+               duyet(q, row + 1); // Đệ quy tiếp tục với hàng tiếp theo
+               // Sau khi thử xong, quân hậu tại vị trí này sẽ bị xóa (quay lại thử các khả năng khác)
+           }
+       }
+   }
+   ```
+   - **Duyệt qua tất cả các cột của hàng `row`**: Thử đặt quân hậu ở tất cả các vị trí trong hàng này.
+   - **`kiemTra(q, row, col)`**: Kiểm tra xem có thể đặt quân hậu tại vị trí `(row, col)` hay không.
+   - **`duyet(q, row + 1)`**: Nếu quân hậu có thể đặt được, đệ quy để tiếp tục với hàng tiếp theo.
+   - **`q[row] = col`**: Lưu lại vị trí đặt quân hậu tại hàng `row` và cột `col`.
+
+6. **Hàm `main()`**
+   ```cpp
+   int main() {
+       // Mảng để lưu vị trí của quân hậu
+       // q[i] = cột của quân hậu ở hàng i
+       vector<int> q(N, -1);
+
+       // Bắt đầu từ hàng 0
+       duyet(q, 0);
+
+       return 0;
+   }
+   ```
+   - **`vector<int> q(N, -1)`**: Tạo một vector `q` với `N` phần tử, mỗi phần tử có giá trị ban đầu là `-1`, biểu thị chưa có quân hậu được đặt.
+   - **`duyet(q, 0)`**: Bắt đầu đệ quy từ hàng 0 để thử các vị trí đặt quân hậu.
+
+---
+
+### **Kết luận**
+- Chương trình sử dụng đệ quy để tìm tất cả các cách đặt 8 quân hậu sao cho chúng không tấn công nhau. Mỗi lần tìm ra một cách hợp lệ, chương trình sẽ in ra bàn cờ với vị trí các quân hậu.
+
+
+
+===================================================================================================================================================
+
+				========================data structure and algorithms==================================
+
+==========================================================================================================================
+data structure
+Nhóm 1: Tuyến tính (Linear Data Structures)
+Dữ liệu được xếp thành một hàng dọc nối tiếp nhau. Bạn có thể duyệt qua tất cả các phần tử chỉ trong một lần chạy duy nhất.
+1. Array (Mảng)
+    • Bản chất kỹ thuật: Đây là một khối bộ nhớ được cấp phát liên tục (contiguous memory) trong RAM.
+    • Góc độ chuyên môn: Vì nó nằm liên tục, CPU có thể nhảy thẳng đến bất kỳ phần tử nào ngay lập tức (độ phức tạp $O(1)$) thông qua phép cộng địa chỉ bộ nhớ cơ sở. Khuyết điểm chí mạng là kích thước của mảng thường bị cố định ngay từ lúc tạo. Nếu muốn chèn thêm một phần tử vào giữa mảng, bạn phải ra lệnh cho CPU copy và dịch chuyển toàn bộ hàng vạn phần tử phía sau lùi lại một ô, cực kỳ tốn tài nguyên.
+Các thao tác cơ bản với mảng:
+nhập mảng các số nguyên
+xuất mảng
+tìm kiếm các phần tử trong mảng
+kiểm tra các tính chất của mảng(có toàn dương hay không)
+cách mảng, gộp mảng
+tìm giá trỉ nhỏ nhất /giá trị lớn nhất trong mảng
+sắp xếp mảng tăng dần/ giảm dần
+thêm / xóa / sửa 1 phần tử trong mảng/ tìm kiếm
+2. Linked List (Danh sách liên kết)
+    • Bản chất kỹ thuật: Khác hoàn toàn với Mảng, các phần tử (được gọi là Node) của Linked List nằm rải rác khắp nơi trong RAM.
+    • Góc độ chuyên môn: Mỗi Node sẽ chứa dữ liệu thực tế và thêm một "con trỏ" (Pointer) lưu địa chỉ bộ nhớ của Node tiếp theo. Việc thêm hoặc xóa một phần tử ở bất kỳ đâu cực kỳ nhanh chóng vì bạn chỉ cần "cắt đứt" và nối lại con trỏ, không cần dịch chuyển dữ liệu. Bù lại, nếu muốn tìm phần tử thứ 1000, CPU bắt buộc phải nhảy từng bước từ Node 1 đến Node 1000.
+3. Stack (Ngăn xếp)
+    • Bản chất kỹ thuật: Hoạt động theo nguyên lý LIFO (Last In, First Out - Vào sau, Ra trước). Giống như một chồng đĩa, bạn chỉ có thể thêm đĩa mới lên trên cùng và lấy cái trên cùng ra trước.
+    • Góc độ chuyên môn: Stack là cấu trúc dữ liệu cốt lõi để hệ điều hành và ngôn ngữ lập trình quản lý luồng thực thi của các hàm (gọi là Call Stack), cũng như cơ chế "Undo/Redo" trong các phần mềm.
+4. Queue (Hàng đợi)
+    • Bản chất kỹ thuật: Hoạt động theo nguyên lý FIFO (First In, First Out - Vào trước, Ra trước). Hoàn toàn giống với việc xếp hàng mua vé ngoài đời thực.
+    • Góc độ chuyên môn: Dùng để quản lý các tác vụ chờ được xử lý theo thứ tự. Ví dụ: khi bạn gửi 10 file tài liệu đến máy in, các file này sẽ nằm trong một Queue, CPU sẽ đẩy dần từng file ra máy in theo đúng thứ tự bạn đã bấm.
+Nhóm 2: Phi tuyến tính (Non-linear Data Structures)
+Dữ liệu không xếp thành một hàng mà phân nhánh phức tạp, đại diện cho các mối quan hệ đa chiều.
+5. Tree (Cây)
+    • Bản chất kỹ thuật: Tổ chức dữ liệu theo hệ thống phân cấp (Hierarchical), bắt đầu từ một nút gốc (Root) và rẽ nhánh xuống các nút lá.
+    • Góc độ chuyên môn: Một dạng rất nổi tiếng là Cây nhị phân tìm kiếm (Binary Search Tree). Nhờ thiết kế phân nhánh có quy luật, thay vì phải quét qua 1 triệu phần tử để tìm một con số, CPU đi dọc theo các nhánh cây và có thể loại bỏ một nửa số dữ liệu không cần thiết ở mỗi bước rẽ. Nhờ đó, thao tác tìm kiếm diễn ra cực kỳ tốc độ.
+6. Graph (Đồ thị)
+    • Bản chất kỹ thuật: Là một mạng lưới bao gồm các điểm (Vertex/Node) kết nối chằng chịt với nhau thông qua các đường nối (Edge).
+    • Góc độ chuyên môn: Đây là cấu trúc dữ liệu mô phỏng thế giới thực rõ ràng nhất. Nó được dùng để giải các bài toán về tìm đường đi ngắn nhất (như hệ thống định tuyến mạng Router bạn vừa xem ở bài trước, hoặc Google Maps), hay biểu diễn mối quan hệ bạn bè trên mạng xã hội.
+7. Hash Table (Bảng băm)
+    • Bản chất kỹ thuật: Sử dụng một thuật toán gọi là Hash Function (Hàm băm) để tính toán trực tiếp một "từ khóa" (Key) thành một địa chỉ bộ nhớ vật lý.
+    • Góc độ chuyên môn: Đây là cấu trúc dữ liệu vua về tốc độ tìm kiếm. Dù bạn có hàng tỷ dữ liệu, chỉ cần đưa từ khóa cho hàm băm, nó lập tức trỏ thẳng CPU đến đúng ô nhớ chứa dữ liệu đó với thời gian truy xuất là $O(1)$. Nhược điểm là nó tiêu tốn cực kỳ nhiều bộ nhớ RAM để duy trì các "bể" chứa dữ liệu (Buckets) nhằm tránh hiện tượng đụng độ (Collision) giữa các hàm băm.
+
+===========algorithms
+Câu trả lời ngắn gọn là vô hạn.
+Về mặt bản chất, thuật toán chỉ đơn giản là một tập hợp các bước logic hữu hạn được định nghĩa rõ ràng để giải quyết một vấn đề cụ thể. Bất kỳ đoạn code nào bạn viết ra để biến đầu vào (Input) thành đầu ra (Output) mong muốn đều là một thuật toán.
+Tuy nhiên, trong Khoa học máy tính và kỹ thuật phần mềm, để tối ưu hóa CPU và bộ nhớ (RAM), các nhà khoa học đã đúc kết và phân loại thuật toán thành các nhóm cốt lõi. Khi bạn học C++ để giải quyết các bài toán logic phức tạp, bạn sẽ không học thuộc lòng từng thuật toán, mà bạn học Chiến lược thiết kế và Mục đích xử lý của chúng.
+Dưới đây là bức tranh toàn cảnh về các giải thuật cơ bản và nâng cao, chia theo 2 góc độ chuyên môn.
+Góc độ 1: Phân loại theo Mục đích xử lý
+Đây là những thuật toán gắn liền trực tiếp với các Cấu trúc dữ liệu bạn vừa học ở trên.
+1. Searching Algorithms (Thuật toán tìm kiếm)
+    • Bản chất: Quét qua các cấu trúc dữ liệu để tìm ra vị trí của một phần tử.
+    • Ví dụ tiêu biểu: * Linear Search: Quét tuần tự từng phần tử. Tốc độ $O(N)$.
+        ◦ Binary Search (Tìm kiếm nhị phân): Thuật toán siêu tốc độ áp dụng cho Mảng đã được sắp xếp, liên tục chia đôi không gian tìm kiếm. Tốc độ $O(\log N)$.
+2. Sorting Algorithms (Thuật toán sắp xếp)
+    • Bản chất: Đảo vị trí các phần tử trong bộ nhớ để đưa chúng về đúng thứ tự (tăng/giảm dần). Sắp xếp là tiền đề bắt buộc để các thuật toán khác (như Binary Search) có thể chạy được.
+    • Ví dụ tiêu biểu: * Bubble / Insertion / Selection Sort: Các thuật toán cơ bản, tốn nhiều chu kỳ CPU với độ phức tạp $O(N^2)$.
+        ◦ Merge Sort / Quick Sort: Các thuật toán cấp cao sử dụng đệ quy, sắp xếp hàng triệu dữ liệu cực kỳ tối ưu với tốc độ $O(N \log N)$.
+3. Graph & Tree Algorithms (Thuật toán trên Đồ thị và Cây)
+    • Bản chất: Giải quyết các bài toán tìm đường đi hoặc duyệt qua các mạng lưới phức tạp.
+    • Ví dụ tiêu biểu:
+        ◦ BFS (Breadth-First Search) & DFS (Depth-First Search): Thuật toán duyệt qua mọi ngóc ngách của đồ thị.
+        ◦ Dijkstra / A*: Thuật toán tìm đường đi ngắn nhất giữa hai điểm (ứng dụng trong định tuyến mạng của Cloud/Data Center).
+Góc độ 2: Phân loại theo Chiến lược thiết kế (Algorithm Paradigms)
+[Nhãn khái niệm: Algorithm Paradigms - Các chiến lược thiết kế thuật toán]
+Đây là tầng tư duy cao nhất. Khi đối mặt với một bài toán mới hoàn toàn, bạn sẽ chọn một trong các chiến lược (mô hình toán học) sau để ép hệ thống giải quyết nó.
+1. Brute Force (Vét cạn)
+    • Đặc điểm: Thử tất cả các trường hợp có thể xảy ra cho đến khi tìm được đáp án đúng.
+    • Đánh giá: Dễ code nhất, nhưng hiệu năng kém nhất. Chỉ dùng để chứng minh tính đúng đắn của logic trước khi tìm cách tối ưu.
+2. Divide and Conquer (Chia để trị)
+    • Đặc điểm: Bẻ gãy bài toán lớn thành các bài toán con giống hệt nhau nhưng có kích thước nhỏ hơn. Giải quyết các bài toán con đó, rồi gộp kết quả lại.
+    • Ứng dụng: Merge Sort là ví dụ kinh điển của chiến lược này.
+3. Greedy (Tham lam)
+    • Đặc điểm: Tại mỗi bước đi, thuật toán luôn chọn phương án mang lại lợi ích lớn nhất ngay lập tức (tối ưu cục bộ), với hy vọng chuỗi các lựa chọn đó sẽ dẫn đến kết quả tốt nhất ở cuối cùng (tối ưu toàn cục).
+    • Đánh giá: Chạy cực nhanh, tốn ít RAM. Tuy nhiên, không phải bài toán nào cũng dùng được vì "tham lam" có thể dẫn đến sai lầm ở chặng cuối.
+4. Backtracking (Quay lui)
+    • Đặc điểm: Thử đi theo một hướng, nếu phát hiện hướng đó dẫn đến ngõ cụt hoặc sai luật, hệ thống sẽ "quay lui" lại ngã rẽ trước đó để thử hướng khác.
+    • Ứng dụng: Thường dùng để vét cạn một cách thông minh các không gian trạng thái lớn, ví dụ: lập trình AI chơi cờ tướng cơ bản, giải bài toán xếp Hậu trên bàn cờ vua, hoặc giải Sudoku.
+5. Dynamic Programming (Quy hoạch động - DP)
+    • Đặc điểm: Kỹ thuật đỉnh cao kết hợp giữa "Vét cạn" và "Ghi nhớ" (Memoization). Khi hệ thống giải quyết xong một bài toán con, nó sẽ lưu kết quả đó vào RAM (thường là Mảng hoặc Hash Table). Nếu sau này gặp lại bài toán con đó, CPU chỉ việc lấy kết quả ra dùng luôn thay vì tính toán lại từ đầu.
+    • Đánh giá: Biến những bài toán tốn hàng năm để chạy xong thành vài phần nghìn giây. Đây là nhóm giải thuật cốt lõi để nâng cao tư duy toán học và xử lý các bài toán thiết kế hệ thống chuyên sâu.
+
+==========================================================================================================================
+
+https://www.w3schools.com/dsa/dsa_algo_graphs_dijkstra.php
+1.danh sách đặc- condensed list
+tìm kiếm nội(internal searching)
+tìm kiếm ngoại(external searching)
+sắp xếp
+
+===============selection sort
+
+Thể loại: sắp xếp
+ý tưởng:
+1./ Khởi tạo giá trị tối thiểu (min_idx) cho vị trí 0
+2./ Duyệt mảng để tìm phần tử nhỏ nhất trong mảng
+3./ Trong khi duyệt qua nếu tìm thấy bất kỳ phần tử nào nhỏ hơn min_idx thì hãy hoán đổi cả hai giá trị.
+Sau đó, tăng min_idx để trỏ đến phần tử tiếp theo
+4./ Lặp lại cho đến khi mảng được sắp xếp.
+
+
+insertion sort
+https://www.geeksforgeeks.org/cpp-program-for-insertion-sort/
+bubble sort
+https://www.geeksforgeeks.org/bubble-sort-in-cpp/
+merge sort
+https://www.geeksforgeeks.org/cpp-program-for-merge-sort/
+quick sort
+https://www.geeksforgeeks.org/cpp-program-for-quicksort/
+heapsort
+https://www.programiz.com/dsa/heap-sort
+2. danh sách liên kết đơn
+
+3.stack, queue
+https://gist.github.com/ZiKT1229/21f6f5d3aa4ab21d5153e60838b78045
+https://howkteam.vn/course/cau-truc-du-lieu-va-giai-thuat/queue-va-deque-4272
+https://howkteam.vn/course/cau-truc-du-lieu-va-giai-thuat/stack-cau-truc-du-lieu-ngan-xep-4271
+https://www.geeksforgeeks.org/stack-and-queue-c-cpp-programs/
+https://cuuduongthancong.com/atc/1155/cai-dat-cau-truc-du-lieu-hang-doi-bang-ngon-ngu-c++%C2%A0-queue.cpp
+
+4.cây nhịn phân
+main
+https://blog.luyencode.net/cay-tim-kiem-nhi-phan-binary-search-tree/
+https://topdev.vn/blog/cay-nhi-phan-trong-c/
+other
+https://cuuduongthancong.com/atc/2063/cau-truc-du-lieu-cay-(1)
+https://www.geeksforgeeks.org/binary-tree-data-structure/
+xóa node:
+https://freetuts.net/xoa-node-khoi-cay-nhi-phan-tim-kiem-3034.html
+
+# lý thuyết số trong c++:
+https://blog.28tech.com.vn/sang-so-nguyen-to
+
+https://cuuduongthancong.com/atc/1059/gioi-thieu-phan-tich-thuat-toan
+
+
+
+
+==========================================================================================================================
+
+				========================database management system==================================
+
+==========================================================================================================================
+
+1. tạo database, tạo bảng, thêm sửa xóa cập nhật bảng dữ liệu, tạo khóa chính khóa ngoại
+2. tạo ràng buộc.
+3.truy vấn cơ bản.
+4.nâng cao T-sql
+Syntax( cú pháp)
+SQL Select
+    +  Select Distinct: The "SELECT DISTINCT" statement is used to return only distinct riêng biệt (different) values.
+SQL Where
+The WHERE clause is used to filter records. It is used to extract only those records that fulfill a specified condition.
+SELECT * FROM Customers
+WHERE Country='Mexico';
+đề thi:
+https://github.com/zadajtjeu/SQL-Server
+
+SQL Order By
+nó là gì?
+ví dụ:
+công dụng:
+
+SQL AND, OR:
+The WHERE clause can contain one or many AND operators.
+The AND operator is used to filter records based on more than one condition, like if you want to return all customers from Spain that starts with the letter 'G':
+
+SELECT column1, column2, ...
+FROM table_name
+WHERE condition1 AND condition2 AND condition3 ...;
+
+SELECT *
+FROM Customers
+WHERE Country = 'Spain' AND CustomerName LIKE 'G%';
+
+SELECT * FROM Customers
+WHERE Country = 'Germany'
+AND City = 'Berlin'
+AND PostalCode > 12000;
+
+
+define of AND , OR:
+The AND operator displays a record if all the conditions are TRUE.
+The OR operator displays a record if any of the conditions are TRUE.
+
+SQL Not
+The NOT operator is used in combination with other operators to give the opposite result, also called the negative result.
+
+In the select statement below we want to return all customers that are NOT from Spain:
+
+SELECT column1, column2, ...
+FROM table_name
+WHERE NOT condition;
+
+SELECT * FROM Customers
+WHERE NOT Country = 'Spain';
+
+NOT LIKE:
+SELECT * FROM Customers
+WHERE CustomerName NOT LIKE 'A%';
+NOT BETWEEN:
+SELECT * FROM Customers
+WHERE CustomerID NOT BETWEEN 10 AND 60;
+NOT IN:
+SELECT * FROM Customers
+WHERE City NOT IN ('Paris', 'London');
+NOT Greater Than:
+SELECT * FROM Customers
+WHERE NOT CustomerID > 50;
+NOT Less Than
+SELECT * FROM Customers
+WHERE NOT CustomerId < 50;
+
+
+SQL Insert Into
+SQL Null Values
+SQL Update
+SQL Delete
+SQL Select Top
+SQL Aggregate Functions
+SQL Min and Max
+SQL Count
+SQL Sum
+SQL Avg
+SQL Like
+SQL Wildcards
+SQL In
+SQL Between
+SQL Aliases
+SQL Joins
+SQL Inner Join
+SQL Left Join
+SQL Right Join
+SQL Full Join
+SQL Self Join
+SQL Union
+SQL Group By
+SQL Having
+SQL Exists
+SQL Any, All
+SQL Select Into
+SQL Insert Into Select
+SQL Case
+SQL Null Functions
+SQL Stored Procedures
+SQL Comments
+SQL Operators
+
+Database
+SQL Create DB
+SQL Drop DB
+SQL Backup DB
+SQL Create Table
+SQL Drop Table
+SQL Alter Table
+SQL Constraints
+SQL Not Null
+SQL Unique
+SQL Primary Key
+SQL Foreign Key
+SQL Check
+SQL Default
+SQL Index
+SQL Auto Increment
+SQL Dates
+SQL Views
+SQL Injection
+SQL Hosting
+SQL Data Types
+
+==========================================================================================================================
+
+				=======================object oriented programming=================================
+
+==========================================================================================================================
+
+
+
+1. class and object
+2. tính đóng gói( encapsulation)
+phạm vi truy cập
+get & set
+3.tính kế thừa(intheritance)
+tái sự dụng thuộc tính cha
+4.đa hình(polymorphism)
+nạp chồng overloading
+ghi đè overriding
+5.trừu tượng(abstraction)
+lớp chung chưa các lớp cụ thể
+6.hàm khởi tạo(constructor) phương thức đặt biệt
+constructer của 1 class là lấy thuộc tính class đó ra làm rõ
+construct rỗng
+construct tham số
+
+7.hàm hủy(destructor)
+
+==========================================================================================================================
+môn học
+Nhập môn
+ngôn ngữ lập trình
+kỹ thuật lập trình
+cấu trúc dữ liệu giải thuật
+csdl
+hệ quản trị
+OOP
+điện toán đám mây
+mang máy tính
+kiến trúc máy tính
+dịch vụ mạng
+lý thuyết đồ thị
+khai phá dữ liệu
+trí tuệ nhân tạo
+vật lý đại cương
+toán cao cấp
+phân tích thiết kết hệ thống
+quản lý dự án
+an toàn bảo mật thông tin
+========================
+con trỏ,if,for,đệ quy
+mảng 1
+mảng 2
+
+tree
+struct
+============================================================ DSLK đơn
+Mục tiêu nắm về cấu trúc dữ liệu tĩnh & động
+cách tổ chức dữ liệu động bằng danh sách liên kế và minh họa được các thao tác trên dslk đơn
+"Thế nào là cấp phát liên tục?": nó cấp phát liên tục do nó lưu trữ liên túc trong mảng tĩnh thì các ô nhớ lưu trữ liền kề nhau là cách cấp phát bộ nhớ mà các phần tử dữ liệu được lưu trong các ô nhớ liền kề nhau, không có khoảng trống giữa chúng
+một con số hiển thị ví dụ 1 đi thì chiếm bao nhiêu đơn vị ô nhớ trên RAM này sẽ phụ thuốc vào kiểu dự liệu mà mình khai báo. 
+
+cấp phát động: là cho trước khối lượng.  Khối lượng cố định thường sẽ không linh hoạt
+--- hạng chế của ctld tĩnh
+- chèn và xóa phức tạp 
+- han che ve kich thuoc vung nho toi da
+- vấn đề giải phóng khi không cần dùng đến
+biến động dynamic
+<data type> *name;
+ví dụ:
+int x = 10;
+int *p = &x;
+x	giá trị của x (10)
+&x	địa chỉ của x
+p	giá trị của p (địa chỉ của x)
+*p	giá trị tại địa chỉ p trỏ tới (10)
+&p	địa chỉ của chính biến p
+-----
+phân biết cập phát(allocation) và biến(variable)
+
+
+========
+"Biến động" là gì?
+Trong lập trình C, người ta không gọi là biến động.
+Biến thường (ordinary variable)
+Biến cục bộ (local variable)
+Biến toàn cục (global variable)
+Biến tĩnh (static variable)
+Con trỏ (pointer)
+Vùng nhớ động (dynamic memory)
+Biến là tên đại diện cho một vùng nhớ chứa dữ liệu.
+
+Dữ liệu đó có thể được cấp phát theo cách tĩnh hoặc động.
+
+Con trỏ là công cụ giúp chương trình làm việc với địa chỉ bộ nhớ, đặc biệt là vùng nhớ động.
+khi nói tới cấp phát:
+Tìm một vùng RAM còn trống
+↓
+Đánh dấu là thuộc về chương trình
+↓
+Cho chương trình biết địa chỉ bắt đầu
+cấp phát động và biến con trỏ
+========
+int *a;//khai báo
+a = new int //cấp phát
+.
+.
+.
+delete a; // giải phóng
+=========
+mảng một chiều là có cả cấp phát tĩnh và cả cấp phát động
+còn dslk chỉ có cấp phát động
+41:00 https://www.youtube.com/watch?v=8WMtIHtFVBM&list=PLlelYDFxyWf0McNxmWGR7VV5iayB8_x8W
+* mảng 1 chiều có thể cấp phát tĩnh và động
+thêm xóa 1 phần tử thì có độ phức tạp cao -> lâu
+các phần từ tuần từ từ 0 => n-1
+truy cập ngẫu nhiên
+* dslk
+cấp phát động lúc chạy chương trình thì sẽ bết nó trỏ tới địa chỉ chưa giá trị bao nhiêu
+thao tác thêm/ xóa đơn giải
+nằm rải rác khắp nới trong bộ nhớ
+kích thước không giới hạn
+truy xuất 1 vùng nhớ khó
+========
+cấp phát động là gì? là 1 dang cấp vùng nhớ mà ở đó ta dùng biến con trỏ chứ không phải dùng biến tĩnh
+49:00 danh sách liên kế vô bài
+
+create a node in the linked list
+Node *ceateNode(int value) {
+   Node *newNode = (Node *)malloc(sizeof(Node));
+   if (newNode ! = NULL){
+newNode->data = value;
+newNode->data = NULL;
+}
+return newNode;
+}
+cách 2:
+Node *createNode(int x)
+{
+	Node *p = new Node;
+if(p == NULL)
+{
+	printf("khong du bo nho!");
+	return NULL;
+}
+p->info=x;
+p->next=NULL;
+return p;
+}
+tham chiếu tham trị
+các kỹ thuật truyền có mấy cái? có 2 cách truyền tham trị và truyền tham chiếu
+truyền tham trị nó lấy nó copy giá trị của đối số (tức là ở bên nơi gọi hàm) để nó đưa qua cho tham số ở bên hàm. Và nó biến đổi bên tham số hình thức. Còn bên gọi hàm nãy truyền vô là mấy á thì nó không bị biến đổi gì cả
+Truyền tham chiếu:  nó lấy địa chỉ của thằng bên đối số truyền qua cho cái anh bên đây. Giống như thằng bên đây làm việc ngay chính tại địa chỉ đó nó cũng chính là biến đổi trong nơi gọi hàm, Tính chất quay về giống tính chất cấp phát động hồi nãy á.
+==========================================================================================================================
+là 1 tân sinh viên CNTT chuyên ngành httt 
+1. Kiến thức Chuyên Môn Cơ Bản
+Hiểu biết về Công nghệ Thông tin và Hệ thống: Nắm vững các khái niệm cơ bản về hệ thống thông tin, cơ sở dữ liệu, mạng máy tính, và phần mềm.
+Kỹ năng lập trình: Thành thạo ít nhất một hoặc hai ngôn ngữ lập trình phổ biến như Java, Python, C#, hoặc SQL.
+Quản lý Dự án: Có kiến thức cơ bản về quy trình và công cụ quản lý dự án (như Agile, Scrum).
+2. Kỹ Năng Phân Tích và Giải Quyết Vấn Đề
+Khả năng phân tích yêu cầu: Kỹ năng thu thập và phân tích yêu cầu của người dùng để thiết kế và phát triển giải pháp hệ thống.
+Khả năng giải quyết vấn đề: Tìm và khắc phục các vấn đề kỹ thuật và hệ thống một cách hiệu quả.
+3. Kỹ Năng Giao Tiếp và Hợp Tác
+Giao tiếp hiệu quả: Kỹ năng viết tài liệu kỹ thuật và giao tiếp rõ ràng với các đồng nghiệp và khách hàng.
+Làm việc nhóm: Khả năng phối hợp tốt với các thành viên trong nhóm và các phòng ban khác.
+4. Kỹ Năng Quản lý Thời gian và Tổ chức
+Quản lý thời gian: Khả năng ưu tiên công việc và hoàn thành các nhiệm vụ đúng hạn.
+Tổ chức công việc: Sắp xếp và quản lý công việc để đảm bảo hiệu quả và đáp ứng các yêu cầu dự án.
+5. Kỹ Năng Học Tập và Cập Nhật Liên Tục
+Cập nhật công nghệ mới: Luôn theo kịp với các xu hướng và công nghệ mới trong lĩnh vực hệ thống thông tin.
+Học hỏi liên tục: Sẵn sàng học hỏi và áp dụng các kỹ thuật và công cụ mới.
+6. Kỹ Năng Phân Tích Dữ Liệu
+Sử dụng công cụ phân tích dữ liệu: Làm quen với các công cụ và phần mềm phân tích dữ liệu như Excel, Power BI, hoặc Tableau.
+Xử lý dữ liệu: Kỹ năng xử lý và phân tích dữ liệu để đưa ra thông tin có giá trị cho quyết định kinh doanh.
+7. Kiến thức về An ninh Thông tin
+Bảo mật thông tin: Hiểu biết cơ bản về các nguyên tắc bảo mật thông tin và các biện pháp bảo vệ dữ liệu.
+8. Kỹ Năng Thực Tiễn và Dự Án
+Kinh nghiệm thực tiễn: Thực tập hoặc tham gia vào các dự án thực tế trong thời gian học để có kinh nghiệm thực tiễn.
+Dự án cá nhân: Thực hiện các dự án cá nhân hoặc đóng góp vào các dự án mã nguồn mở để cải thiện kỹ năng và tạo dựng hồ sơ cá nhân.
+9. Kỹ Năng Tạo Động Lực và Đổi mới
+Khả năng tự động viên: Duy trì động lực và tập trung trong công việc, đặc biệt khi đối mặt với những thách thức.
+Sáng tạo và đổi mới: Đưa ra các ý tưởng mới và giải pháp sáng tạo cho các vấn đề kỹ thuật.
+10. Tìm Hiểu Văn Hoá Doanh Nghiệp
+Hiểu biết văn hóa công ty: Nghiên cứu và hiểu rõ về văn hóa và quy trình làm việc của công ty nơi bạn sắp làm việc.
+Hòa nhập và thích nghi: Làm quen với môi trường làm việc và phong cách làm việc của công ty.
+11. Chuẩn Bị Hồ Sơ và Tài Liệu
+CV và Thư xin việc: Cập nhật CV và viết thư xin việc chuyên nghiệp để phản ánh các kỹ năng và kinh nghiệm của bạn.
+Portfolio: Tạo một portfolio nếu có, để trình bày các dự án và kỹ năng thực tiễn của bạn.
+
+
+======================================
+có 2 cách tiệp cận với code
+1 code thuật toán
+1 code dự án:
+làm quen ngôn ngữ
+câu lệnh điều kiện
+lập
+hàm
+
+
+database
+OOP
+	class + thương thức và thuộc tính
+ 	kết thừa lớp cha lớp con
+	phạm vi truy cập
+	get set
+	trừu tượng
+	đa hình ghi đè overriding
+	interface hop đồng
+
